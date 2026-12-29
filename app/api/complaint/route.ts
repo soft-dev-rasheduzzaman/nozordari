@@ -10,7 +10,7 @@ export async function POST(req:Request){
  try{
   const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,{method:"POST",
    headers:{"Content-Type":"application/json","x-goog-api-key":key},signal:AbortSignal.timeout(8000),
-   body:JSON.stringify({contents:[{parts:[{text:`Classify this shop customer message as complaint, question or praise and draft a short polite reply in the same language. Do not promise refunds. Return JSON {"type":"complaint"|"question"|"praise","reply":string}. Message: ${JSON.stringify(m)}`}]}],generationConfig:{responseMimeType:"application/json"}})});
+   body:JSON.stringify({contents:[{parts:[{text:`Classify this shop customer message as complaint, question or praise and draft a short polite reply in the same language. The reply may be sent automatically, so never promise or offer a refund, replacement, discount or delivery date; say the team will check. Return JSON {"type":"complaint"|"question"|"praise","reply":string}. Message: ${JSON.stringify(m)}`}]}],generationConfig:{responseMimeType:"application/json"}})});
   const d=await r.json();const o=JSON.parse(d.candidates[0].content.parts[0].text);
   if(!["complaint","question","praise"].includes(o.type)||typeof o.reply!=="string")throw 0;
   return Response.json({...o,complaint:o.type==="complaint",source:"Gemini"});

@@ -3,7 +3,7 @@ import{useEffect,useState}from"react";
 import{Donut,Bars}from"./charts";
 import Agent from"./agent";
 import Report from"./report";
-import Auto from"./auto";
+import Inbox from"./inbox";
 import Stock from"./stock";
 const day=(n=0)=>new Date(Date.now()+n*864e5).toLocaleDateString("en-CA");
 const tk=(n:number)=>"৳"+n.toLocaleString("en-IN");
@@ -80,13 +80,7 @@ export default function App(){
   {db.leads.map(l=><div key={l.id} className={"row"+(due.includes(l)?" bad":"")}>
    <span><b>{l.name}</b>: {l.note}. {l.next?`Follow up ${l.next}`:"Done"}</span>
    {l.next&&<span>{wa(`Hello ${l.name}, following up about: ${l.note}`)} <button onClick={()=>edit("leads",l.id,{next:day(3),contacted:day()})}>Contacted, again in 3 days</button> <button onClick={()=>edit("leads",l.id,{next:""})}>Close</button></span>}</div>)}</>}
- {tab==="Complaints"&&<><Auto onAdd={v=>add("messages",v)}/><textarea rows={3} maxLength={1000} value={text} onChange={e=>setText(e.target.value)} placeholder="Paste a customer message, e.g. Product ta nosto chilo"/>
-  <button disabled={busy||!text.trim()} onClick={check}>{busy?"Checking…":"Check message"}</button> {err}
-  {stats([["Messages",db.messages.length,""],["Open complaints",open.length,"red"]])}
-  {[...db.messages].sort((a,b)=>Number(b.complaint&&!b.done)-Number(a.complaint&&!a.done)).map(m=><div key={m.id} className={"row"+(m.complaint&&!m.done?" bad":"")}>
-   <span style={{width:"100%"}}>“{m.text}” <b className={m.complaint?"red":"green"}>{m.type}</b> (checked by {m.source}{(m as {auto?:boolean}).auto?", auto-replied (demo)":""})</span>
-   <textarea aria-label="Reply draft" value={m.reply} onChange={e=>edit("messages",m.id,{reply:e.target.value})}/>
-   {wa(m.reply)}<button disabled={m.done} onClick={()=>edit("messages",m.id,{done:true})}>{m.done?"Resolved":"Mark resolved"}</button></div>)}</>}
+ {<Inbox visible={tab==="Complaints"} messages={db.messages} onAdd={v=>add("messages",v)} onEdit={(id,x)=>edit("messages",id,x)}/>}
  {tab==="Invoice report"&&<Report invoices={db.invoices} today={day()}/>}
  {<Agent open={setTab} snapshot={{actions,owed:sum(unpaid),overdue:sum(over),collected:sum(paid),stock:db.items.map(i=>({name:i.name,left:i.stock,reorderAt:point(i)})),pricing:{unitCost:p.cost,price,breakEvenUnits:units,expectedProfit:profit}}}/>}
  </main></>}
