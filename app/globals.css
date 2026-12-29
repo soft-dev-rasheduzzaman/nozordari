@@ -44,3 +44,7 @@ nav button{background:none;border:0;color:#cfe9df;text-align:left;transition:.2s
 .table{overflow-x:auto;margin:12px 0}table{width:100%;border-collapse:collapse;background:#fff}th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left}
 select{font:inherit;padding:7px;border:1px solid var(--line);border-radius:8px}.check{display:flex;gap:4px;align-items:center}
 .s-Overdue{background:#f8d7da}.s-Unpaid{background:#fff0cc}.s-Paid{background:#d9f2e6}
+.brand{display:flex;align-items:center;gap:10px;color:var(--green);font-weight:700;font-size:18px;padding:4px 8px}@media(min-width:800px){.brand{color:#fff;padding-bottom:14px;margin-bottom:6px;border-bottom:1px solid #ffffff2e}}
+.pie{display:block;width:180px;margin:auto;overflow:visible}.pie circle{cursor:pointer;transition:stroke-width .2s}.legend,.bar{cursor:pointer;border-radius:6px}.hot{background:#e8f4ef}.bar{position:relative}
+.tip{position:absolute;left:90px;bottom:100%;background:var(--ink);color:#fff;padding:4px 9px;border-radius:6px;font-size:12px;white-space:nowrap;z-index:3}
+form input[aria-label="Incoming customer message"]{flex:1}
