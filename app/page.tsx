@@ -2,6 +2,7 @@
 import{useEffect,useState}from"react";
 import{Donut,Bars}from"./charts";
 import Agent from"./agent";
+import Report from"./report";
 const day=(n=0)=>new Date(Date.now()+n*864e5).toLocaleDateString("en-CA");
 const tk=(n:number)=>"৳"+n.toLocaleString("en-IN");
 const demo=()=>({
@@ -48,9 +49,6 @@ export default function App(){
   ...open.map(m=>["Complaints",`Reply to complaint: ${m.text}`]),
   ...low.map(i=>["Stock",`Order ${order(i)} ${i.name}, about ${i.daily?Math.floor(i.stock/i.daily):"many"} days of stock left`]),
   ...due.map(l=>["Leads",`Follow up with ${l.name}: ${l.note}`])];
- function csv(){const cell=(v:unknown)=>'"'+String(v).replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"';
-  const rows=[["No","Customer","Amount","Due","Paid"],...db!.invoices.map(i=>[i.id,i.name,i.amount,i.due,i.paid?"yes":"no"])];
-  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+rows.map(r=>r.map(cell).join(",")).join("\n")],{type:"text/csv"}));a.download="invoices.csv";a.click();URL.revokeObjectURL(a.href)}
  return <><header><h1>Nozordari</h1>Your shop’s money, stock and customers in one place.</header><main>
  <nav>{tabs.map(t=><button key={t} aria-pressed={t===tab} onClick={()=>setTab(t)}>{t}{({Invoices:over.length,Stock:low.length,Leads:due.length,Complaints:open.length} as Record<string,number>)[t]?<small>{({Invoices:over.length,Stock:low.length,Leads:due.length,Complaints:open.length} as Record<string,number>)[t]}</small>:null}</button>)}
   <button aria-pressed={tab==="Invoice report"} onClick={()=>setTab("Invoice report")}>Invoice report</button>
@@ -90,9 +88,6 @@ export default function App(){
    <span style={{width:"100%"}}>“{m.text}” <b className={m.complaint?"red":"green"}>{m.type}</b> (checked by {m.source})</span>
    <textarea aria-label="Reply draft" value={m.reply} onChange={e=>edit("messages",m.id,{reply:e.target.value})}/>
    {wa(m.reply)}<button disabled={m.done} onClick={()=>edit("messages",m.id,{done:true})}>{m.done?"Resolved":"Mark resolved"}</button></div>)}</>}
- {tab==="Invoice report"&&<>{stats([["Total billed",tk(sum(db.invoices)),""],["Paid",tk(sum(paid)),"green"],["Still owed",tk(sum(unpaid)),"amber"],["Overdue",tk(sum(over)),"red"]])}
-  <div className="table"><table><thead><tr><th>No</th><th>Customer</th><th>Amount</th><th>Due date</th><th>Status</th></tr></thead>
-   <tbody>{db.invoices.map(i=><tr key={i.id}><td>{i.id}</td><td>{i.name}</td><td>{tk(i.amount)}</td><td>{i.due}</td><td className={i.paid?"green":i.due<day()?"red":"amber"}>{i.paid?"Paid":i.due<day()?"Overdue":"Unpaid"}</td></tr>)}</tbody></table></div>
-  <button onClick={csv}>Export as CSV</button></>}
+ {tab==="Invoice report"&&<Report invoices={db.invoices} today={day()}/>}
  {<Agent open={setTab} snapshot={{actions,owed:sum(unpaid),overdue:sum(over),collected:sum(paid),stock:db.items.map(i=>({name:i.name,left:i.stock,reorderAt:point(i)})),pricing:{unitCost:p.cost,price,breakEvenUnits:units,expectedProfit:profit}}}/>}
  </main></>}

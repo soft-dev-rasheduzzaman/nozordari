@@ -42,3 +42,5 @@ nav button{background:none;border:0;color:#cfe9df;text-align:left;transition:.2s
 .chat .chat-input{margin:0;padding:10px;flex-wrap:nowrap;border-top:1px solid var(--line)}.chat-input input{flex:1;min-width:0;border-radius:20px}.chat-input button{border-radius:50%;width:40px;height:40px;padding:0;background:var(--green);color:#fff}
 .typing{animation:blink 1s infinite alternate}@keyframes blink{to{opacity:.4}}
 .table{overflow-x:auto;margin:12px 0}table{width:100%;border-collapse:collapse;background:#fff}th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left}
+select{font:inherit;padding:7px;border:1px solid var(--line);border-radius:8px}.check{display:flex;gap:4px;align-items:center}
+.s-Overdue{background:#f8d7da}.s-Unpaid{background:#fff0cc}.s-Paid{background:#d9f2e6}
