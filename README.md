@@ -15,5 +15,5 @@ Next.js, TypeScript, plain CSS, Poppins (Google Fonts), browser localStorage. Ge
 Data stays in one browser; no login; keyword rules miss some complaints; the API route has no rate limit. Next: Supabase database, login, sales history for demand forecasting.
 
 ## AI agent and charts
-The AI Agent tab sends the current demo numbers to Gemini and suggests next steps; without Gemini it lists priorities by fixed rules. It does not change data. Today shows live donut and bar charts.
+The floating chat agent (bottom right) sends the current demo numbers to Gemini and suggests next steps; without Gemini it lists priorities by fixed rules. It does not change data. Today shows live donut and bar charts.
 Demo: https://nozordari.vercel.app/
