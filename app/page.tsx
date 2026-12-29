@@ -4,6 +4,7 @@ import{Donut,Bars}from"./charts";
 import Agent from"./agent";
 import Report from"./report";
 import Auto from"./auto";
+import Stock from"./stock";
 const day=(n=0)=>new Date(Date.now()+n*864e5).toLocaleDateString("en-CA");
 const tk=(n:number)=>"৳"+n.toLocaleString("en-IN");
 const demo=()=>({
@@ -65,11 +66,8 @@ export default function App(){
   {db.invoices.map(i=>{const late=!i.paid&&i.due<day();return <div key={i.id} className={"row"+(late?" bad":"")}>
    <span><b>{i.name}</b> {tk(i.amount)}, due {i.due} ({i.paid?"paid":late?"overdue":"unpaid"})</span>
    {!i.paid&&<span>{wa(`Hello ${i.name}, a friendly reminder: ${tk(i.amount)} is due on ${i.due}.`)} <button onClick={()=>edit("invoices",i.id,{paid:true})}>Mark paid</button></span>}</div>})}</>}
- {tab==="Stock"&&<>{stats([["Items tracked",db.items.length,""],["Need reorder",low.length,"red"],["Healthy",db.items.length-low.length,"green"]])}<Add label="Add item" fields={[["name","Item","text"],["stock","In stock","number"],["price","Price","number"],["daily","Sold per day","number"],["lead","Delivery days","number"],["safety","Safety stock","number"]]} onAdd={v=>add("items",v)}/>
-  {db.items.map(i=><div key={i.id} className={"row"+(i.stock<=point(i)?" bad":"")}>
-   <span><b>{i.name}</b>: {i.stock} left, reorder at {point(i)} {i.stock<=point(i)&&<b className="red">(order {order(i)})</b>}</span>
-   <meter aria-label={i.name+" stock"} min={0} max={Math.max(80,i.stock)} low={point(i)+1} high={point(i)+2} optimum={80} value={i.stock}/>
-   <button disabled={!i.stock} onClick={()=>{edit("items",i.id,{stock:i.stock-1});add("invoices",{name:"Credit sale: "+i.name,amount:i.price,due:day(7),paid:false})}}>Sell 1 on credit</button></div>)}</>}
+ {tab==="Stock"&&<Stock items={db.items} onEdit={(id,x)=>edit("items",id,x)} onAdd={v=>add("items",v)} onRemove={id=>setDb(o=>({...o!,items:o!.items.filter(i=>i.id!==id)}))}
+  onSell={(i,n)=>{edit("items",i.id,{stock:i.stock-n});add("invoices",{name:"Credit sale: "+i.name,amount:i.price*n,due:day(7),paid:false})}}/>}
  {tab==="Pricing"&&<><div className="row">{([["cost","Cost per unit"],["margin","Profit margin %"],["fixed","Monthly fixed costs"],["sold","Expected units sold"]] as const).map(([k,l])=>
    <label key={k}>{l}<input type="number" min={0} value={p[k]} onChange={e=>setP({...p,[k]:Number(e.target.value)})}/></label>)}</div>
   {valid?<>{stats([["Selling price",tk(price),"green"],["Unit cost",tk(p.cost),"amber"],["Break-even",units+" units","green"],[profit<0?"Monthly loss":"Monthly profit",tk(Math.abs(profit)),profit<0?"red":"green"]])}
