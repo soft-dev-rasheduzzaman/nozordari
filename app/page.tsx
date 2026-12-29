@@ -52,7 +52,7 @@ export default function App(){
   ...low.map(i=>["Stock",`Order ${order(i)} ${i.name}, about ${i.daily?Math.floor(i.stock/i.daily):"many"} days of stock left`]),
   ...due.map(l=>["Leads",`Follow up with ${l.name}: ${l.note}`])];
  return <><header><h1>Nozordari</h1>Your shop’s money, stock and customers in one place.</header><main>
- <nav><div className="brand"><img src="/logo.svg" alt="" width={40} height={40}/>Nozordari</div>{tabs.map(t=><button key={t} aria-pressed={t===tab} onClick={()=>setTab(t)}>{t}{({Invoices:over.length,Stock:low.length,Leads:due.length,Complaints:open.length} as Record<string,number>)[t]?<small>{({Invoices:over.length,Stock:low.length,Leads:due.length,Complaints:open.length} as Record<string,number>)[t]}</small>:null}</button>)}
+ <nav><button className="brand" aria-label="Nozordari home" onClick={()=>{setTab("Today");window.scrollTo(0,0)}}><img src="/logo.svg" alt="" width={40} height={40}/>Nozordari</button>{tabs.map(t=><button key={t} aria-pressed={t===tab} onClick={()=>setTab(t)}>{t}{({Invoices:over.length,Stock:low.length,Leads:due.length,Complaints:open.length} as Record<string,number>)[t]?<small>{({Invoices:over.length,Stock:low.length,Leads:due.length,Complaints:open.length} as Record<string,number>)[t]}</small>:null}</button>)}
   <button aria-pressed={tab==="Invoice report"} onClick={()=>setTab("Invoice report")}>Invoice report</button>
   <button onClick={()=>setDb(demo())}>Reset demo</button></nav>
  <h2>{tab}</h2>

@@ -61,3 +61,4 @@ form input[aria-label="Incoming customer message"]{flex:1}
 .thread{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
 .bubble{max-width:85%;width:fit-content;padding:10px 14px;border-radius:16px}.bubble.in{background:#eef2f1}.bubble.out{align-self:flex-end;background:var(--green);color:#fff}.bubble small{display:block;opacity:.75;font-size:11px}
 .thread form{margin:auto 0 0;flex-wrap:nowrap}.thread form input{flex:1;min-width:0}
+nav button.brand{border:0;border-radius:0;background:none;cursor:pointer}@media(min-width:800px){nav button.brand{color:#fff;border-bottom:1px solid #ffffff2e;padding:4px 8px 14px}nav button.brand:hover{padding-left:8px;opacity:.85}}
