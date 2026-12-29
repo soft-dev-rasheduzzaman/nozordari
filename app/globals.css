@@ -11,3 +11,13 @@ input,textarea{font:inherit;padding:7px;border:1px solid var(--line);border-radi
 .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0}
 .bad{background:var(--pink);border-color:var(--red)}.red{color:var(--red)}.amber{color:var(--amber)}.green{color:var(--green)}
 meter{width:180px;height:18px}svg{width:100%;max-width:560px}
+body{background:#f4f8f7}header{background:linear-gradient(120deg,#053b2c,#0a8a62);color:#fff;border:0;padding:20px}h1{color:#fff}
+nav{position:sticky;top:0;background:#f4f8f7;padding:10px 0;z-index:2}
+.stat,.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 4px 14px #06402b14}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+.donut{width:150px;aspect-ratio:1;border-radius:50%;margin:8px auto;mask:radial-gradient(transparent 52%,#000 53%)}
+i{display:inline-block;width:10px;height:10px;margin-right:6px}
+.bar{display:grid;grid-template-columns:90px 1fr 55px;gap:8px;align-items:center;margin:8px 0;font-size:13px}.bar>div{background:#e8f1ee;border-radius:8px}
+em{display:block;height:14px;border-radius:8px;transition:width .4s}
+.me{margin-left:auto;width:fit-content;background:var(--green);color:#fff;padding:8px 12px;border-radius:14px}.bot{background:var(--soft);padding:10px 14px;border-radius:14px}
+form input[aria-label=Question]{flex:1}

@@ -1,5 +1,7 @@
 "use client";
 import{useEffect,useState}from"react";
+import{Donut,Bars}from"./charts";
+import Agent from"./agent";
 const day=(n=0)=>new Date(Date.now()+n*864e5).toLocaleDateString("en-CA");
 const tk=(n:number)=>"৳"+n.toLocaleString("en-IN");
 const demo=()=>({
@@ -8,7 +10,7 @@ const demo=()=>({
  leads:[{id:1,name:"Lead A",note:"Asked for a price",next:day(),contacted:""},{id:2,name:"Lead B",note:"Visited the shop",next:day(-1),contacted:""},{id:3,name:"Lead C",note:"Called yesterday",next:day(3),contacted:day(-1)}],
  messages:[["What time do you open?","question","Hello, thank you for asking. We will confirm our hours shortly."],["My order arrived broken.","complaint","Hello, we are sorry your order arrived broken. Please send your order number and we will check it today."],["Great service, thanks!","praise","Thank you! We are happy to serve you."]].map(([text,type,reply],i)=>({id:i+1,text,type,reply,complaint:type==="complaint",source:"demo data",done:false}))});
 type DB=ReturnType<typeof demo>;
-const tabs=["Today","Invoices","Stock","Pricing","Leads","Complaints"];
+const tabs=["Today","Invoices","Stock","Pricing","Leads","Complaints","AI Agent"];
 const wa=(t:string)=><a className="btn" target="_blank" rel="noreferrer" href={"https://wa.me/?text="+encodeURIComponent(t)}>WhatsApp</a>;
 
 function Add({fields,label,onAdd}:{fields:[string,string,string][],label:string,onAdd:(v:any)=>void}){
@@ -51,6 +53,9 @@ export default function App(){
   <button onClick={()=>setDb(demo())}>Reset demo</button></nav>
  <h2>{tab}</h2>
  {tab==="Today"&&<>{stats([["Money owed",tk(sum(unpaid)),"amber"],["Overdue",tk(sum(over)),"red"],["Collected",tk(sum(paid)),"green"],["Need reorder",low.length,"red"],["Follow-ups due",due.length,"amber"],["Open complaints",open.length,"red"]])}
+  <div className="grid"><Donut title="Where the money is" data={[["Paid",sum(paid),"#067a55"],["Overdue",sum(over),"#c9303e"],["Not yet due",sum(unpaid)-sum(over),"#e39b17"]]}/>
+   <Bars title="Stock left (red: reorder)" data={db.items.map(i=>[i.name,i.stock,i.stock<=point(i)])}/>
+   <Bars title="Money owed by customer" data={unpaid.map(i=>[i.name,i.amount,i.due<day()])}/></div>
   <h3>What to do next</h3>{actions.length?actions.map(([t,s],n)=><div className="row" key={n}><span>{s}</span><button onClick={()=>setTab(t)}>Open {t}</button></div>):<p>All clear for today.</p>}</>}
  {tab==="Invoices"&&<>{stats([["Total billed",tk(sum(db.invoices)),""],["Still owed",tk(sum(unpaid)),"amber"],["Overdue",tk(sum(over)),"red"],["Paid",tk(sum(paid)),"green"]])}
   <Add label="Add invoice" fields={[["name","Customer","text"],["amount","Amount","number"],["due","Due date","date"]]} onAdd={v=>add("invoices",{...v,paid:false})}/>
@@ -81,4 +86,5 @@ export default function App(){
    <span style={{width:"100%"}}>“{m.text}” <b className={m.complaint?"red":"green"}>{m.type}</b> (checked by {m.source})</span>
    <textarea aria-label="Reply draft" value={m.reply} onChange={e=>edit("messages",m.id,{reply:e.target.value})}/>
    {wa(m.reply)}<button disabled={m.done} onClick={()=>edit("messages",m.id,{done:true})}>{m.done?"Resolved":"Mark resolved"}</button></div>)}</>}
+ {tab==="AI Agent"&&<Agent open={setTab} snapshot={{actions,owed:sum(unpaid),overdue:sum(over),collected:sum(paid),stock:db.items.map(i=>({name:i.name,left:i.stock,reorderAt:point(i)})),pricing:{unitCost:p.cost,price,breakEvenUnits:units,expectedProfit:profit}}}/>}
  </main></>}
